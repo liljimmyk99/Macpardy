@@ -38,6 +38,23 @@ final class AppSettingsTests: XCTestCase {
         XCTAssertEqual(AppSettings.questionTimerSeconds(defaults), 60)
     }
 
+    func testFinalTimerDefaultsTo30AndClamps() {
+        XCTAssertEqual(AppSettings.finalTimerSeconds(defaults), 30)
+        defaults.set(999, forKey: AppSettings.Key.finalTimerSeconds)
+        XCTAssertEqual(AppSettings.finalTimerSeconds(defaults), 60)
+        defaults.set(0, forKey: AppSettings.Key.finalTimerSeconds)
+        XCTAssertEqual(AppSettings.finalTimerSeconds(defaults), 5)
+        defaults.set(33, forKey: AppSettings.Key.finalTimerSeconds)
+        XCTAssertEqual(AppSettings.finalTimerSeconds(defaults), 35)
+        defaults.set(45, forKey: AppSettings.Key.finalTimerSeconds)
+        XCTAssertEqual(AppSettings.finalTimerSeconds(defaults), 45)
+        // A value of the wrong type falls back to the default.
+        defaults.set("long", forKey: AppSettings.Key.finalTimerSeconds)
+        XCTAssertEqual(AppSettings.finalTimerSeconds(defaults), 30)
+        // The question timer is separate.
+        XCTAssertEqual(AppSettings.questionTimerSeconds(defaults), 15)
+    }
+
     func testResponseSecondsClamp() {
         XCTAssertEqual(AppSettings.clampResponseSeconds(0), 3)
         XCTAssertEqual(AppSettings.clampResponseSeconds(99), 30)

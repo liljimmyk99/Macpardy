@@ -92,7 +92,8 @@ The single source of truth for a game in progress. `@Observable`, main-actor, in
 - `phase: GamePhase` — which screen is up (see below).
 - Per-clue state: `currentQuestion`, `currentCategoryTitle`, `dailyDoubleTeamID`,
   `dailyDoubleWager`, `finalMacpardyWagers`, `finalMacpardyAnswers` (typed on phones, #80),
-  `finalMacpardyRevealedTeamID` (the team spotlighted on the Display), and a `GameTimer` (15 s).
+  `finalMacpardyRevealedTeamID` (the team spotlighted on the Display), and a `GameTimer`: the question timer (15 s) on clues, the Final Macpardy timer (30 s) in
+  Final phases (#119). `resetTimer()` is the one place the length is picked, from `phase`.
 - Buzz-in response (#59): `answeringTeamID` and a second `GameTimer`, `responseTimer`
   (`GameState.responseSeconds`, 5 s). `teamBuzzedIn(_:)` pauses the question timer and starts
   the response timer; `judgeResponse(teamID:isCorrect:)` ends it and, on wrong, resumes the

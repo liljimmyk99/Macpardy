@@ -129,8 +129,8 @@ host to start a game…" screen, so it can go up on the TV early.
 | **Daily Double** | Pick the team and wager (quick-wager buttons), **Show Question** | Daily Double splash |
 | **Question** | Clue as a big tile, correct response (host only) with **Reveal Answer**, who buzzed first with their response timer (5 s by default) (or the Daily Double team and wager), question timer ring (15 s by default; start/pause/reset/±5 s), ✓/✗ score buttons on each team card (only the Daily Double team's on a Daily Double), **Return to Board** in the toolbar | Clue (and picture, if any), timer; response-timer dots above the answering team's score |
 | **Answer** | Same screen, answer revealed; score buttons, **Return to Board** | Correct response |
-| **Final – Category** | Watch each team's wager status, enter or edit wagers, **Reveal Question** | Final category |
-| **Final – Question / Answer** | Each team's wager and the answer typed on its phone, reveal answer, adjust scores; after the reveal, **Show on Display** puts one team's answer and wager on screen (tap again to hide), **Complete Game** | Final clue, then response, with the spotlighted team's answer and wager |
+| **Final – Category** | Watch each team's wager status, enter or edit wagers, **Reveal Question**; the timer is set to the Final Macpardy timer (30 s by default) | Final category |
+| **Final – Question / Answer** | Each team's wager and the answer typed on its phone, reveal answer, adjust scores, timer ring at the Final Macpardy length (reset returns to it); after the reveal, **Show on Display** puts one team's answer and wager on screen (tap again to hide), **Complete Game** | Final clue, then response, with the spotlighted team's answer and wager |
 
 Scoring rules the app applies:
 - Each team gets **correct / wrong** buttons for the clue's value (or its Daily Double or
@@ -250,7 +250,8 @@ menu items name the action (e.g. "Undo Award Points").
 are remembered (`UserDefaults`, keys in `AppSettings`).
 
 - **Sound:** sound effects and music, the same switches as the toolbar's Sound menu.
-- **Game:** question timer length (5–60 s in 5 s steps, default 15), answer time after a buzz
+- **Game:** question timer length (5–60 s in 5 s steps, default 15), Final Macpardy timer
+  length (5–60 s in 5 s steps, default 30; used for the Final category and clue), answer time after a buzz
   (3–30 s, default 5), starting team count (1–6, default 3) and starting team names (up to 100
   characters; empty uses "Team N"). Timer lengths apply the next time a timer starts; team
   settings apply to games started afterwards.

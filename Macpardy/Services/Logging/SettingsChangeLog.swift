@@ -17,6 +17,7 @@ final class SettingsChangeLog {
     /// The settings watched, by the name used in the log.
     nonisolated static let watched: [(name: String, read: @Sendable (UserDefaults) -> String)] = [
         ("questionTimerSeconds", { "\(AppSettings.questionTimerSeconds($0))s" }),
+        ("finalTimerSeconds", { "\(AppSettings.finalTimerSeconds($0))s" }),
         ("responseSeconds", { "\(AppSettings.responseSeconds($0))s" }),
         ("defaultTeamCount", { "\(AppSettings.defaultTeamCount($0))" }),
         ("animationsEnabled", { "\(AppSettings.animationsEnabled($0))" }),
