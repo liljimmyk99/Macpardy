@@ -4855,6 +4855,18 @@
         }
       }
     },
+    "settings.game.final_timer %lld" : {
+      "comment" : "Stepper label: the Final Macpardy timer length in seconds",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Final Macpardy timer: %lld s"
+          }
+        }
+      }
+    },
     "settings.game.response %lld" : {
       "comment" : "Stepper label: how long a team has to answer after buzzing in",
       "extractionState" : "manual",

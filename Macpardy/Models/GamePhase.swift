@@ -14,4 +14,12 @@ enum GamePhase: String, CaseIterable, Codable {
     case finalMacpardyCategory = "Final Macpardy Category"
     case finalMacpardyQuestion = "Final Macpardy Question"
     case finalMacpardyAnswer = "Final Macpardy Answer"
+
+    /// Whether this is one of the Final Macpardy phases.
+    var isFinal: Bool {
+        switch self {
+        case .finalMacpardyCategory, .finalMacpardyQuestion, .finalMacpardyAnswer: true
+        case .setup, .board, .question, .answer, .dailyDouble: false
+        }
+    }
 }

@@ -14,6 +14,7 @@ nonisolated enum AppSettings {
 
     enum Key {
         static let questionTimerSeconds = "settings.game.questionTimerSeconds"
+        static let finalTimerSeconds = "settings.game.finalTimerSeconds"
         static let responseSeconds = "settings.game.responseSeconds"
         static let defaultTeamCount = "settings.game.defaultTeamCount"
         static let teamNamePrefix = "settings.game.teamName."
@@ -41,6 +42,19 @@ nonisolated enum AppSettings {
     static func questionTimerSeconds(_ defaults: UserDefaults = .standard) -> Int {
         guard let stored = defaults.object(forKey: Key.questionTimerSeconds) as? Int else {
             return defaultQuestionTimerSeconds
+        }
+        return clampQuestionTimerSeconds(stored)
+    }
+
+    // MARK: - Final Macpardy timer
+
+    /// The Final timer uses the question timer's range and step
+    /// (`questionTimerRange`, `questionTimerStep`, `clampQuestionTimerSeconds`).
+    static let defaultFinalTimerSeconds = 30
+
+    static func finalTimerSeconds(_ defaults: UserDefaults = .standard) -> Int {
+        guard let stored = defaults.object(forKey: Key.finalTimerSeconds) as? Int else {
+            return defaultFinalTimerSeconds
         }
         return clampQuestionTimerSeconds(stored)
     }

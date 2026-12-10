@@ -51,11 +51,16 @@ final class GameState {
     /// How long a team has to answer after buzzing in (Settings > Game).
     var responseSeconds: TimeInterval { TimeInterval(AppSettings.responseSeconds(settings)) }
 
-    /// Returns the question timer to the length set in Settings. Only a timer
-    /// that starts afterwards is affected; one that is running is stopped by
-    /// the reset like any other.
+    /// Returns the question timer to the length set in Settings: the Final
+    /// Macpardy timer in a Final phase, the question timer otherwise. This is
+    /// the one place the length is chosen, so set `phase` before calling it.
+    /// Only a timer that starts afterwards is affected; one that is running is
+    /// stopped by the reset like any other.
     func resetTimer() {
-        timer.reset(seconds: TimeInterval(AppSettings.questionTimerSeconds(settings)))
+        let seconds = phase.isFinal
+            ? AppSettings.finalTimerSeconds(settings)
+            : AppSettings.questionTimerSeconds(settings)
+        timer.reset(seconds: TimeInterval(seconds))
     }
 
     // Daily Double State

@@ -10,6 +10,9 @@ struct GameSettingsPane: View {
     @AppStorage(AppSettings.Key.questionTimerSeconds)
     private var timerSeconds = AppSettings.defaultQuestionTimerSeconds
 
+    @AppStorage(AppSettings.Key.finalTimerSeconds)
+    private var finalTimerSeconds = AppSettings.defaultFinalTimerSeconds
+
     @AppStorage(AppSettings.Key.responseSeconds)
     private var responseSeconds = AppSettings.defaultResponseSeconds
 
@@ -25,6 +28,12 @@ struct GameSettingsPane: View {
                 Stepper(
                     "settings.game.timer \(AppSettings.clampQuestionTimerSeconds(timerSeconds))",
                     value: $timerSeconds,
+                    in: AppSettings.questionTimerRange,
+                    step: AppSettings.questionTimerStep
+                )
+                Stepper(
+                    "settings.game.final_timer \(AppSettings.clampQuestionTimerSeconds(finalTimerSeconds))",
+                    value: $finalTimerSeconds,
                     in: AppSettings.questionTimerRange,
                     step: AppSettings.questionTimerStep
                 )

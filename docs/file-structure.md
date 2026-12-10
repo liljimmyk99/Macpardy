@@ -55,7 +55,7 @@ Macpardy/
 │   │   ├── SystemInfoReport.swift    system-info.txt
 │   │   ├── VerboseLogging.swift      Verbose log (#87): change(), prefixes, LogDescribable, LogCapture
 │   │   └── SettingsChangeLog.swift   Logs every Settings change as old → new
-│   ├── GameTimerService.swift    GameTimer (15 s countdown)
+│   ├── GameTimerService.swift    GameTimer (question / Final countdown)
 │   ├── Sound/                    SoundEffect (sounds + phase cues), SoundPlayer (see sounds.md)
 │   ├── GameSaveStore.swift       actor: auto-save read/write/clear
 │   ├── FileManagerService.swift  FileDocument for boards, security-scoped reads, file names
@@ -238,6 +238,7 @@ One `<Type>Tests.swift` per type under test:
 | `GameStateEndGameTests` | Complete Game: back to setup, timers stopped, no more saves |
 | `FinalWagerDefaultsTests` | Final Macpardy wager defaults in the game |
 | `FinalAnswerGameStateTests` | Final Macpardy answers from phones, Display spotlight |
+| `GameStateFinalTimerTests` | Final Macpardy timer length: entering Final, reset, Daily Double, restore |
 | `DisconnectReasonTests` | Network.framework error text |
 | `AppBuzzerLoggerTests`, `BuzzerStateLoggingTests` | BuzzerCore lines reaching the app log; BuzzerState's state lines |
 | `BuzzerStateTests` (+ `FakeBuzzerBackend`) | BuzzerState through a fake backend: start / stop, PIN and URLs, resync, commands, room events |

@@ -29,12 +29,14 @@ final class SettingsChangeLogTests: XCTestCase {
 
         let log = LogCapture.capture {
             defaults.set(20, forKey: AppSettings.Key.questionTimerSeconds)
+            defaults.set(45, forKey: AppSettings.Key.finalTimerSeconds)
             defaults.set(false, forKey: AppSettings.Key.buzzersEnabled)
             settingsLog.check()
         }
 
         XCTAssertEqual(log.messages, [
             "state: AppSettings.questionTimerSeconds: 15s → 20s",
+            "state: AppSettings.finalTimerSeconds: 30s → 45s",
             "state: AppSettings.buzzersEnabled: true → false",
         ])
     }
