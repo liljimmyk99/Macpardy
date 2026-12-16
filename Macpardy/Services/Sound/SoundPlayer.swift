@@ -127,8 +127,12 @@ final class SoundPlayer {
             stopPreview()
             return
         }
+        // A track that won't load ends any running preview, so the board music resumes.
+        guard let player = loadPlayer(track.fileName, track.fileExtension) else {
+            stopPreview()
+            return
+        }
         previewPlayer?.stop()
-        guard let player = loadPlayer(track.fileName, track.fileExtension) else { return }
         player.volume = Float(musicVolume)
         previewPlayer = player
         previewing = track
