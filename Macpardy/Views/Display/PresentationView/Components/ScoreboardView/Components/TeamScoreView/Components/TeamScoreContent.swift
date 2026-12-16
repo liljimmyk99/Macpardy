@@ -3,14 +3,20 @@ import SwiftUI
 extension TeamScoreView {
     func teamScoreContent() -> some View {
         VStack(spacing: compact ? 4 : 8) {
-            Text(team.name)
-                .font(compact ? .headline : .title2)
-                .fontWeight(.semibold)
-                .foregroundStyle(team.displayColor)
+            // White name with a team-colored dot: some team colors are too dark to read on the board.
+            HStack(spacing: compact ? 6 : 8) {
+                Circle()
+                    .fill(team.displayColor)
+                    .frame(width: compact ? 8 : 12, height: compact ? 8 : 12)
+                Text(team.name)
+                    .font(compact ? .headline : .title2)
+                    .fontWeight(.semibold)
+                    .foregroundStyle(.white)
+            }
 
             responseDots
 
-            Text("\(team.score)")
+            Text("$\(team.score)")
                 .font(compact ? MacpardyTheme.scoreFont : .system(size: 40, weight: .bold))
                 .foregroundStyle(pulseColor ?? .white)
                 .monospacedDigit()

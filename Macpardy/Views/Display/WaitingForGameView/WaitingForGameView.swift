@@ -10,16 +10,6 @@ import SwiftUI
 
 struct WaitingForGameView: View {
 
-    @Environment(\.accessibilityReduceMotion) var reduceMotion
-    @AppStorage(AppSettings.Key.animationsEnabled)
-    var animationsSetting = AppSettings.defaultAnimationsEnabled
-
-    @State private var isPulsing = false
-
-    private var animates: Bool {
-        AppSettings.shouldAnimate(setting: animationsSetting, reduceMotion: reduceMotion)
-    }
-
     var body: some View {
         VStack(spacing: 32) {
             Text("launch.title")
@@ -33,24 +23,11 @@ struct WaitingForGameView: View {
             Text("display.waiting_for_game")
                 .font(.title)
                 .foregroundStyle(.white.opacity(0.8))
-                .opacity(isPulsing ? 0.45 : 1)
         }
         .padding(40)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(MacpardyTheme.boardBlue)
         .preferredColorScheme(.dark)
-        .onAppear { updatePulse() }
-        .onChange(of: animates) { _, _ in updatePulse() }
-    }
-
-    private func updatePulse() {
-        guard animates else {
-            withAnimation(nil) { isPulsing = false }
-            return
-        }
-        withAnimation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true)) {
-            isPulsing = true
-        }
     }
 }
 
