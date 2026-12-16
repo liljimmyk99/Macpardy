@@ -142,23 +142,43 @@ final class SoundPlayer {
     /// any earlier one, and chooses it. Throws if it can't be played or copied.
     func importCustomTrack(from source: URL) throws {
         guard let musicDirectory else { throw CocoaError(.fileNoSuchFile) }
-        // Picking the kept copy itself would delete it below.
-        guard source.deletingLastPathComponent().standardizedFileURL != musicDirectory.standardizedFileURL else { return }
+        // Picking the kept copy itself just chooses it; copying it would delete it.
+        guard source.deletingLastPathComponent().standardizedFileURL != musicDirectory.standardizedFileURL else {
+            soundtrack = .custom
+            return
+        }
         let hasScopedAccess = source.startAccessingSecurityScopedResource()
         defer { if hasScopedAccess { source.stopAccessingSecurityScopedResource() } }
 
         _ = try AVAudioPlayer(contentsOf: source)
         let fileManager = FileManager.default
+        // Copy beside the old track first, so a failed copy leaves it playing.
+        let staging = musicDirectory.deletingLastPathComponent()
+            .appendingPathComponent("Music-incoming", isDirectory: true)
+        try? fileManager.removeItem(at: staging)
+        try fileManager.createDirectory(at: staging, withIntermediateDirectories: true)
+        do {
+            try fileManager.copyItem(at: source, to: staging.appendingPathComponent(source.lastPathComponent))
+        } catch {
+            try? fileManager.removeItem(at: staging)
+            throw error
+        }
+
         stopPreview()
         if soundtrack == .custom {
             musicPlayer?.stop()
             musicPlayer = nil
         }
         try? fileManager.removeItem(at: musicDirectory)
-        try fileManager.createDirectory(at: musicDirectory, withIntermediateDirectories: true)
-        let destination = musicDirectory.appendingPathComponent(source.lastPathComponent)
-        try fileManager.copyItem(at: source, to: destination)
-        customTrackURL = destination
+        do {
+            try fileManager.moveItem(at: staging, to: musicDirectory)
+        } catch {
+            // The old track is gone too: fall back rather than point at nothing.
+            customTrackURL = nil
+            if soundtrack == .custom { soundtrack = .default }
+            throw error
+        }
+        customTrackURL = musicDirectory.appendingPathComponent(source.lastPathComponent)
         AppLogger.database.state("Custom soundtrack added")
         if soundtrack == .custom { syncMusic() } else { soundtrack = .custom }
     }
@@ -178,8 +198,12 @@ final class SoundPlayer {
             stopPreview()
             return
         }
+        // A track that won't load ends any running preview, so the board music resumes.
+        guard let player = loadPlayer(url(for: track), name: track.rawValue) else {
+            stopPreview()
+            return
+        }
         previewPlayer?.stop()
-        guard let player = loadPlayer(url(for: track), name: track.rawValue) else { return }
         player.volume = Float(musicVolume)
         previewPlayer = player
         previewing = track
