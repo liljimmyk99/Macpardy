@@ -40,14 +40,14 @@ enum MacpardyTheme {
     static let displayJoinURLFont = Font.system(size: 28, weight: .semibold, design: .monospaced)
 
     // Control window
-    static let controlCategoryFont = Font.system(size: 16, weight: .heavy, design: .default)
+    static let controlCategoryFont = Font.system(size: 16, weight: .semibold, design: .default)
     static let controlValueFont = Font.system(size: 34, weight: .heavy, design: .default)
-    static let controlTeamScoreFont = Font.system(size: 28, weight: .heavy, design: .default).monospacedDigit()
-    static let badgeFont = Font.system(size: 10, weight: .heavy, design: .default)
+    static let controlTeamScoreFont = Font.system(size: 28, weight: .semibold, design: .default).monospacedDigit()
+    static let badgeFont = Font.system(size: 10, weight: .semibold, design: .default)
     static let joinCodeFont = Font.system(size: 30, weight: .heavy, design: .monospaced)
     static let setupJoinCodeFont = Font.system(size: 48, weight: .black, design: .monospaced)
     static let controlClueFont = Font.system(size: 32, weight: .semibold, design: .default)
-    static let controlResponseFont = Font.system(size: 22, weight: .heavy, design: .default)
+    static let controlResponseFont = Font.system(size: 22, weight: .semibold, design: .default)
     static let controlTimerFont = Font.system(size: 48, weight: .bold, design: .monospaced)
 
     // Start screen

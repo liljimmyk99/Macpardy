@@ -52,7 +52,6 @@ extension ControlView {
                     gameState.showFinalMacpardy()
                 }
                 .labelStyle(.titleAndIcon)
-                .foregroundStyle(MacpardyTheme.gold)
             }
 
             ToolbarItem(placement: .primaryAction) {

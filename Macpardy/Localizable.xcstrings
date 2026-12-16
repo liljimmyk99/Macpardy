@@ -123,7 +123,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Grab a buzzer!"
+            "value" : "Scan to join"
           }
         }
       }
@@ -1390,7 +1390,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "BUZZED FIRST"
+            "value" : "Buzzed first"
           }
         }
       }
@@ -1402,7 +1402,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CORRECT RESPONSE"
+            "value" : "Correct response"
           }
         }
       }
@@ -1414,7 +1414,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "DAILY DOUBLE"
+            "value" : "Daily Double"
           }
         }
       }
@@ -1450,7 +1450,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "CORRECT RESPONSE · HOST ONLY"
+            "value" : "Correct response · host only"
           }
         }
       }
@@ -3391,18 +3391,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DAILY DOUBLE"
-          }
-        }
-      }
-    },
-    "display.final_macpardy.category_label" : {
-      "comment" : "Header label shown above category in Final Macpardy presentation screen",
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "CATEGORY"
           }
         }
       }
@@ -5654,7 +5642,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Welcome to Macpardy!"
+            "value" : "How Macpardy works"
           }
         }
       }
