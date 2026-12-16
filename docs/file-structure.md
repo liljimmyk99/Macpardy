@@ -56,7 +56,7 @@ Macpardy/
 │   │   ├── VerboseLogging.swift      Verbose log (#87): change(), prefixes, LogDescribable, LogCapture
 │   │   └── SettingsChangeLog.swift   Logs every Settings change as old → new
 │   ├── GameTimerService.swift    GameTimer (question / Final countdown)
-│   ├── Sound/                    SoundEffect (sounds + phase cues), SoundPlayer (see sounds.md)
+│   ├── Sound/                    SoundEffect (effects + phase cues), Soundtrack, SoundPlayer (see sounds.md)
 │   ├── GameSaveStore.swift       actor: auto-save read/write/clear
 │   ├── FileManagerService.swift  FileDocument for boards, security-scoped reads, file names
 │   ├── BoardPackage.swift        .macpardy zip + JSON read/write, UTType

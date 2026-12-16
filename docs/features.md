@@ -151,7 +151,7 @@ Scoring rules the app applies:
 
 Sound: the Control Mac plays a buzzer on a wrong answer, a warning over the last 5 seconds of
 the timer, stings for Daily Double and Final Macpardy, and quiet music on the board. The
-toolbar's **Sound** menu turns effects and music off. See [sounds.md](sounds.md).
+toolbar's **Sound** menu turns effects and music off and picks the soundtrack. See [sounds.md](sounds.md).
 
 ## 4. Phone buzzers (optional)
 
@@ -249,7 +249,8 @@ menu items name the action (e.g. "Undo Award Points").
 **Macpardy > Settings…** (⌘,) opens a standard Settings window. Changes apply immediately and
 are remembered (`UserDefaults`, keys in `AppSettings`).
 
-- **Sound:** sound effects and music, the same switches as the toolbar's Sound menu.
+- **Sound:** sound effects and music, the same switches and soundtrack choice as the toolbar's
+  Sound menu, plus soundtrack previews and the music volume.
 - **Game:** question timer length (5–60 s in 5 s steps, default 15), Final Macpardy timer
   length (5–60 s in 5 s steps, default 30; used for the Final category and clue), answer time after a buzz
   (3–30 s, default 5), starting team count (1–6, default 3) and starting team names (up to 100
