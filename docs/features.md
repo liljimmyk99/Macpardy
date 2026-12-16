@@ -150,8 +150,9 @@ Scoring rules the app applies:
   back to their Game PIN screen ("Game over…"); the next game gets a new Game PIN.
 
 Sound: the Control Mac plays a buzzer on a wrong answer, a warning over the last 5 seconds of
-the timer, stings for Daily Double and Final Macpardy, and quiet music on the board. The
-toolbar's **Sound** menu turns effects and music off and picks the soundtrack. See [sounds.md](sounds.md).
+the timer, stings for Daily Double and Final Macpardy, quiet music on the board, and its own
+music while the Final question is up. The toolbar's **Sound** menu turns effects and music off
+and picks the board and Final soundtracks. See [sounds.md](sounds.md).
 
 ## 4. Phone buzzers (optional)
 

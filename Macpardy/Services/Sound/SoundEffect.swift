@@ -18,18 +18,27 @@ enum SoundEffect: String, CaseIterable {
 
 /// What the sound should do when the game enters a phase.
 struct SoundCue: Equatable {
+    /// Which music loop plays in a phase.
+    enum Music: Equatable {
+        /// The host's board soundtrack.
+        case board
+        /// The host's Final Macpardy soundtrack, while teams write their answers.
+        case final
+    }
+
     /// Plays once, if any.
     var effect: SoundEffect?
-    /// Whether the background music should be playing in this phase.
-    var playsMusic: Bool
+    /// The music that should be playing in this phase, if any.
+    var music: Music?
 
     static func entering(_ phase: GamePhase) -> SoundCue {
         switch phase {
-        case .board: SoundCue(effect: nil, playsMusic: true)
-        case .dailyDouble: SoundCue(effect: .dailyDouble, playsMusic: false)
-        case .finalMacpardyCategory: SoundCue(effect: .finalMacpardy, playsMusic: false)
-        case .setup, .question, .answer, .finalMacpardyQuestion, .finalMacpardyAnswer:
-            SoundCue(effect: nil, playsMusic: false)
+        case .board: SoundCue(effect: nil, music: .board)
+        case .dailyDouble: SoundCue(effect: .dailyDouble, music: nil)
+        case .finalMacpardyCategory: SoundCue(effect: .finalMacpardy, music: nil)
+        case .finalMacpardyQuestion: SoundCue(effect: nil, music: .final)
+        case .setup, .question, .answer, .finalMacpardyAnswer:
+            SoundCue(effect: nil, music: nil)
         }
     }
 }
