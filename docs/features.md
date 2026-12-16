@@ -250,7 +250,7 @@ menu items name the action (e.g. "Undo Award Points").
 are remembered (`UserDefaults`, keys in `AppSettings`).
 
 - **Sound:** sound effects and music, the same switches and soundtrack choice as the toolbar's
-  Sound menu, plus soundtrack previews and the music volume.
+  Sound menu, plus soundtrack previews, the music volume, and one audio file of your own.
 - **Game:** question timer length (5–60 s in 5 s steps, default 15), Final Macpardy timer
   length (5–60 s in 5 s steps, default 30; used for the Final category and clue), answer time after a buzz
   (3–30 s, default 5), starting team count (1–6, default 3) and starting team names (up to 100

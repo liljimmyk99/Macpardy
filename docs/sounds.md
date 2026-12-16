@@ -25,6 +25,15 @@ The host picks the background music (#123):
 | Retro Arcade | `music_retro_arcade` |
 | Countdown Pulse | `music_countdown_pulse` |
 
+| *Your audio file* | a copy in `Application Support/Macpardy/Music/` |
+
+**Settings > Sound > Your Track > Add Audio File…** takes one MP3, M4A, WAV or AIFF file (anything
+`AVAudioPlayer` can play; others are refused with an alert). Macpardy copies it into its own
+container and chooses it, so the original can move and no bookmark or new entitlement is
+needed. Adding another replaces it; **Remove** deletes the copy and goes back to Board Room.
+The file name shows in the menu and Settings and the file picker logs it; other log lines
+say only "custom".
+
 Picking another track while the board music plays switches it straight away. **Settings >
 Sound** can preview a track: it plays once through, and the board music waits until the
 preview ends, is stopped, or Settings closes.
