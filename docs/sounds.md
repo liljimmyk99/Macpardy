@@ -9,17 +9,33 @@ window and the phones are silent.
 | Timer running out | `timer_warning` | The last 5 seconds of the clue timer; ticks speed up and end with a tone at zero |
 | Daily Double | `daily_double` | The game enters the Daily Double phase |
 | Final Macpardy | `final_macpardy` | The Final Macpardy category is revealed |
-| Background music | `background_music` | Looping, quietly, while the board is showing |
+| Background music | the chosen soundtrack | Looping, quietly, while the board is showing |
 
 The timer warning stops when the timer is paused or reset or the phase changes. Pausing and
 resuming inside the last 5 seconds picks the ticks up at the matching point.
 
+## Soundtracks
+
+The host picks the background music (#123):
+
+| Soundtrack | File |
+|---|---|
+| Board Room (default) | `background_music` |
+| Lounge Keys | `music_lounge_keys` |
+| Retro Arcade | `music_retro_arcade` |
+| Countdown Pulse | `music_countdown_pulse` |
+
+Picking another track while the board music plays switches it straight away. **Settings >
+Sound** can preview a track: it plays once through, and the board music waits until the
+preview ends, is stopped, or Settings closes.
+
 ## Settings
 
 The toolbar's **Sound** menu and **Settings > Sound** (⌘,) have the same two switches, *Sound
-Effects* and *Background Music*. Both are on by default and are remembered between launches
-(`UserDefaults`). Both screens bind straight to `SoundPlayer.shared` (not `@AppStorage`, since
-the player caches its values), so they always agree.
+Effects* and *Background Music*, and the same *Soundtrack* choice. Settings also has the
+preview buttons and a *Music Volume* slider (25% by default). All of it is remembered between
+launches (`UserDefaults`, `sound.*` keys). Both screens bind straight to `SoundPlayer.shared`
+(not `@AppStorage`, since the player caches its values), so they always agree.
 
 ## Files
 
@@ -27,12 +43,15 @@ the player caches its values), so they always agree.
 waves, so nothing to license), not recordings.
 
 To use your own recording, replace the file with one of the same name and format (`.wav`).
-No code changes are needed. The file names are the raw values of `SoundEffect`.
+No code changes are needed. The file names are the raw values of `SoundEffect` and
+`Soundtrack.fileName`. To add a soundtrack, add its `.wav`, a `Soundtrack` case and its
+`sound.soundtrack.*` strings.
 
 ## Code
 
-- `Services/Sound/SoundEffect.swift` — the sounds, and `SoundCue` (what each game phase triggers).
-- `Services/Sound/SoundPlayer.swift` — `SoundPlayer.shared`, plus the two switches.
+- `Services/Sound/SoundEffect.swift` — the effects, and `SoundCue` (what each game phase triggers).
+- `Services/Sound/Soundtrack.swift` — the music tracks the host can choose.
+- `Services/Sound/SoundPlayer.swift` — `SoundPlayer.shared`: the switches, soundtrack, volume and preview.
 - `MacpardyApp` forwards phase changes to `SoundPlayer.handle(phase:)`; `GameTimer` starts the
   warning; the score buttons play the wrong-answer sound.
 - Sound uses no new entitlements.

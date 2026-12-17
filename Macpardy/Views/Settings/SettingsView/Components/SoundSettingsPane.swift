@@ -14,9 +14,22 @@ struct SoundSettingsPane: View {
 
     var body: some View {
         Form {
-            Toggle("control.toolbar.sound.effects", isOn: $sound.effectsEnabled)
-            Toggle("control.toolbar.sound.music", isOn: $sound.musicEnabled)
+            Section {
+                Toggle("control.toolbar.sound.effects", isOn: $sound.effectsEnabled)
+                Toggle("control.toolbar.sound.music", isOn: $sound.musicEnabled)
+            }
+            Section("control.toolbar.sound.soundtrack") {
+                ForEach(Soundtrack.allCases) { track in
+                    SoundtrackRow(track: track)
+                }
+                Slider(value: $sound.musicVolume, in: 0...1) {
+                    Text("settings.sound.music_volume")
+                } onEditingChanged: { editing in
+                    if !editing { sound.logMusicVolume() }
+                }
+            }
         }
         .formStyle(.grouped)
+        .onDisappear { sound.stopPreview() }
     }
 }

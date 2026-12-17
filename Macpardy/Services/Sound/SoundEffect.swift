@@ -5,20 +5,15 @@
 
 import Foundation
 
-/// A sound the app can play. Raw values are the file names in `Resources/Sounds`.
+/// A sound effect the app can play. Raw values are the file names in `Resources/Sounds`.
+/// The background music is a `Soundtrack`, not an effect.
 enum SoundEffect: String, CaseIterable {
     case incorrect
     case timerWarning = "timer_warning"
     case dailyDouble = "daily_double"
     case finalMacpardy = "final_macpardy"
-    case backgroundMusic = "background_music"
 
     var fileExtension: String { "wav" }
-
-    /// Music is controlled separately from the effects, loops, and plays quieter.
-    var isMusic: Bool { self == .backgroundMusic }
-
-    var volume: Float { isMusic ? 0.25 : 1.0 }
 }
 
 /// What the sound should do when the game enters a phase.
