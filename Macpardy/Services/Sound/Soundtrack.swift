@@ -28,7 +28,7 @@ enum Soundtrack: String, CaseIterable, Identifiable {
     /// Choices for the board music; `custom` is offered only once it's added.
     static let board: [Soundtrack] = [.boardRoom, .thinkingRoom, .loungeKeys, .retroArcade, .countdownPulse]
 
-    /// Choices for the Final Macpardy music.
+    /// Choices for the Final Macpardy music; `custom` is offered only once it's added.
     static let final: [Soundtrack] = [.suddenDeathFinale, .lastTally]
 
     var id: Self { self }

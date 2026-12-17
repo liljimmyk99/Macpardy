@@ -109,10 +109,10 @@ final class SoundPlayer {
         self.effectsEnabled = defaults.object(forKey: Key.effects) as? Bool ?? true
         self.musicEnabled = defaults.object(forKey: Key.music) as? Bool ?? true
         let stored = defaults.string(forKey: Key.soundtrack).flatMap(Soundtrack.init(rawValue:)) ?? .default
-        let boardChoices = Soundtrack.board + (customTrackURL == nil ? [] : [.custom])
-        self.soundtrack = boardChoices.contains(stored) ? stored : .default
+        let custom: [Soundtrack] = customTrackURL == nil ? [] : [.custom]
+        self.soundtrack = (Soundtrack.board + custom).contains(stored) ? stored : .default
         let storedFinal = defaults.string(forKey: Key.finalSoundtrack).flatMap(Soundtrack.init(rawValue:))
-        self.finalSoundtrack = storedFinal.flatMap { Soundtrack.final.contains($0) ? $0 : nil } ?? .defaultFinal
+        self.finalSoundtrack = storedFinal.flatMap { (Soundtrack.final + custom).contains($0) ? $0 : nil } ?? .defaultFinal
         self.musicVolume = min(max(defaults.object(forKey: Key.musicVolume) as? Double ?? Self.defaultMusicVolume, 0), 1)
     }
 
@@ -188,6 +188,7 @@ final class SoundPlayer {
             // The old track is gone too: fall back rather than point at nothing.
             customTrackURL = nil
             if soundtrack == .custom { soundtrack = .default }
+            if finalSoundtrack == .custom { finalSoundtrack = .defaultFinal }
             throw error
         }
         customTrackURL = musicDirectory.appendingPathComponent(source.lastPathComponent)
@@ -195,10 +196,12 @@ final class SoundPlayer {
         if soundtrack == .custom { syncMusic() } else { soundtrack = .custom }
     }
 
-    /// Deletes the host's own track; if it was chosen, the default plays instead.
+    /// Deletes the host's own track; where it was chosen (board or Final), that
+    /// list's default plays instead.
     func removeCustomTrack() {
         if previewing == .custom { stopPreview() }
         if soundtrack == .custom { soundtrack = .default }
+        if finalSoundtrack == .custom { finalSoundtrack = .defaultFinal }
         if let musicDirectory { try? FileManager.default.removeItem(at: musicDirectory) }
         customTrackURL = nil
         AppLogger.database.state("Custom soundtrack removed")

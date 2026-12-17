@@ -27,6 +27,9 @@ struct SoundMenu: View {
                 ForEach(Soundtrack.final) { track in
                     Text(track.title).tag(track)
                 }
+                if let url = sound.customTrackURL {
+                    Text(verbatim: url.lastPathComponent).tag(Soundtrack.custom)
+                }
             }
         } label: {
             Label(

@@ -26,7 +26,7 @@ The host picks the board music and, separately, the Final Macpardy music (#123):
 | Lounge Keys | Board | `music_lounge_keys.wav` |
 | Retro Arcade | Board | `music_retro_arcade.wav` |
 | Countdown Pulse | Board | `music_countdown_pulse.wav` |
-| *Your audio file* | Board | a copy in `Application Support/Macpardy/Music/` |
+| *Your audio file* | Board or Final | a copy in `Application Support/Macpardy/Music/` |
 | Sudden Death Finale (default) | Final Macpardy question | `final_sudden_death_finale.mp3` |
 | The Last Tally | Final Macpardy question | `final_the_last_tally.mp3` |
 
@@ -36,8 +36,10 @@ Music* switch turns both off.
 
 **Settings > Sound > Your Track > Add Audio File…** takes one MP3, M4A, WAV or AIFF file (anything
 `AVAudioPlayer` can play; others are refused with an alert). Macpardy copies it into its own
-container and chooses it, so the original can move and no bookmark or new entitlement is
-needed. Adding another replaces it; **Remove** deletes the copy and goes back to Board Room.
+container and chooses it for the board, so the original can move and no bookmark or new
+entitlement is needed. It can also be picked as the Final Macpardy music. Adding another
+replaces it; **Remove** deletes the copy and puts the board and Final choices back to their
+defaults (Board Room, Sudden Death Finale) where it was chosen.
 The file name shows in the menu and Settings and the file picker logs it; other log lines
 say only "custom".
 

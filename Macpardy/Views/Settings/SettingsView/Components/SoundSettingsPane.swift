@@ -35,6 +35,9 @@ struct SoundSettingsPane: View {
                 ForEach(Soundtrack.final) { track in
                     SoundtrackRow(track: track, selection: $sound.finalSoundtrack)
                 }
+                if sound.customTrackURL != nil {
+                    SoundtrackRow(track: .custom, selection: $sound.finalSoundtrack)
+                }
             } header: {
                 Text("control.toolbar.sound.final_soundtrack")
             } footer: {

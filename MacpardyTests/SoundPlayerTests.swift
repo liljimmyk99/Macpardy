@@ -140,6 +140,34 @@ final class SoundPlayerTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: music.path))
     }
 
+    func testImportedTrackCanBeTheFinalMusic() throws {
+        let music = makeMusicDirectory()
+        let player = SoundPlayer(defaults: defaults, musicDirectory: music)
+        try player.importCustomTrack(from: makeAudioFile(named: "final mix.wav"))
+        player.soundtrack = .loungeKeys
+        player.finalSoundtrack = .custom
+
+        let relaunched = SoundPlayer(defaults: defaults, musicDirectory: music)
+        XCTAssertEqual(relaunched.finalSoundtrack, .custom)
+        XCTAssertEqual(relaunched.soundtrack, .loungeKeys)
+    }
+
+    func testRemovingTheTrackResetsTheFinalMusicToo() throws {
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        try player.importCustomTrack(from: makeAudioFile(named: "mix.wav"))
+        player.finalSoundtrack = .custom
+        player.removeCustomTrack()
+
+        XCTAssertEqual(player.finalSoundtrack, .defaultFinal)
+        XCTAssertEqual(player.soundtrack, .default)
+    }
+
+    func testChosenCustomFinalTrackWithNoFileFallsBack() {
+        defaults.set(Soundtrack.custom.rawValue, forKey: "sound.finalSoundtrack")
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        XCTAssertEqual(player.finalSoundtrack, .defaultFinal)
+    }
+
     func testChosenCustomTrackWithNoFileFallsBackToDefault() {
         defaults.set(Soundtrack.custom.rawValue, forKey: "sound.soundtrack")
         let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
