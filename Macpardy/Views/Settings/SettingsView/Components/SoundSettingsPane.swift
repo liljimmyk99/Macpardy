@@ -22,8 +22,8 @@ struct SoundSettingsPane: View {
                 Toggle("control.toolbar.sound.music", isOn: $sound.musicEnabled)
             }
             Section("control.toolbar.sound.soundtrack") {
-                ForEach(Soundtrack.bundled) { track in
-                    SoundtrackRow(track: track)
+                ForEach(Soundtrack.board) { track in
+                    SoundtrackRow(track: track, selection: $sound.soundtrack)
                 }
                 Slider(value: $sound.musicVolume, in: 0...1) {
                     Text("settings.sound.music_volume")
@@ -32,8 +32,20 @@ struct SoundSettingsPane: View {
                 }
             }
             Section {
+                ForEach(Soundtrack.final) { track in
+                    SoundtrackRow(track: track, selection: $sound.finalSoundtrack)
+                }
                 if sound.customTrackURL != nil {
-                    SoundtrackRow(track: .custom)
+                    SoundtrackRow(track: .custom, selection: $sound.finalSoundtrack)
+                }
+            } header: {
+                Text("control.toolbar.sound.final_soundtrack")
+            } footer: {
+                Text("settings.sound.final_soundtrack.footer")
+            }
+            Section {
+                if sound.customTrackURL != nil {
+                    SoundtrackRow(track: .custom, selection: $sound.soundtrack)
                 }
                 HStack {
                     LoggedButton("settings.sound.add_track", log: "Settings › Sound › Add audio file") {

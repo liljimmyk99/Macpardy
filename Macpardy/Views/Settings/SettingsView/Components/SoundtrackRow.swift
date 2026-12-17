@@ -6,14 +6,15 @@
 import SwiftUI
 
 /// One soundtrack in Settings > Sound: a preview button, and the row itself
-/// chooses it.
+/// chooses it for `selection` (the board or the Final soundtrack).
 struct SoundtrackRow: View {
 
     let track: Soundtrack
+    @Binding var selection: Soundtrack
     @Bindable private var sound = SoundPlayer.shared
 
     private var isPreviewing: Bool { sound.previewing == track }
-    private var isChosen: Bool { sound.soundtrack == track }
+    private var isChosen: Bool { selection == track }
 
     private var title: Text {
         if track == .custom, let url = sound.customTrackURL {
@@ -35,7 +36,7 @@ struct SoundtrackRow: View {
             .accessibilityLabel(Text(isPreviewing ? "settings.sound.stop_preview" : "settings.sound.preview"))
 
             LoggedButton(log: "Settings › Sound › Soundtrack \(track.rawValue)") {
-                sound.soundtrack = track
+                selection = track
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {

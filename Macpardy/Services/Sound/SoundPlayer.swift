@@ -10,7 +10,8 @@ import OSLog
 
 /// Plays the game's sound effects and background music through the host's Mac.
 ///
-/// Effects and music have separate on/off switches; those, the chosen soundtrack
+/// Effects and music have separate on/off switches; those, the chosen board and
+/// Final soundtracks
 /// and the music volume are remembered between launches. The host's own track is
 /// copied into Application Support/Macpardy/Music, so no bookmark or new
 /// entitlement is needed to play it on later launches.
@@ -26,6 +27,7 @@ final class SoundPlayer {
         static let effects = "sound.effectsEnabled"
         static let music = "sound.musicEnabled"
         static let soundtrack = "sound.soundtrack"
+        static let finalSoundtrack = "sound.finalSoundtrack"
         static let musicVolume = "sound.musicVolume"
     }
 
@@ -45,14 +47,22 @@ final class SoundPlayer {
         }
     }
 
-    /// Switching tracks while the board music plays switches it straight away.
+    /// The board music. Switching tracks while it plays switches it straight away.
     var soundtrack: Soundtrack {
         didSet {
             guard soundtrack != oldValue else { return }
             AppLogger.control.change("SoundPlayer.soundtrack", from: oldValue.rawValue, to: soundtrack.rawValue)
             defaults.set(soundtrack.rawValue, forKey: Key.soundtrack)
-            musicPlayer?.stop()
-            musicPlayer = nil
+            syncMusic()
+        }
+    }
+
+    /// The music while teams write their Final Macpardy answers.
+    var finalSoundtrack: Soundtrack {
+        didSet {
+            guard finalSoundtrack != oldValue else { return }
+            AppLogger.control.change("SoundPlayer.finalSoundtrack", from: oldValue.rawValue, to: finalSoundtrack.rawValue)
+            defaults.set(finalSoundtrack.rawValue, forKey: Key.finalSoundtrack)
             syncMusic()
         }
     }
@@ -78,8 +88,10 @@ final class SoundPlayer {
     @ObservationIgnored private let musicDirectory: URL?
     @ObservationIgnored private var players: [SoundEffect: AVAudioPlayer] = [:]
     @ObservationIgnored private var musicPlayer: AVAudioPlayer?
+    /// The track `musicPlayer` holds.
+    @ObservationIgnored private var musicTrack: Soundtrack?
     @ObservationIgnored private var previewPlayer: AVAudioPlayer?
-    @ObservationIgnored private var wantsMusic = false
+    @ObservationIgnored private var wantedMusic: SoundCue.Music?
 
     /// - Parameter musicDirectory: Where the host's own track is kept. Defaults to
     ///   Application Support/Macpardy/Music; tests pass a temporary directory.
@@ -97,7 +109,10 @@ final class SoundPlayer {
         self.effectsEnabled = defaults.object(forKey: Key.effects) as? Bool ?? true
         self.musicEnabled = defaults.object(forKey: Key.music) as? Bool ?? true
         let stored = defaults.string(forKey: Key.soundtrack).flatMap(Soundtrack.init(rawValue:)) ?? .default
-        self.soundtrack = stored == .custom && customTrackURL == nil ? .default : stored
+        let custom: [Soundtrack] = customTrackURL == nil ? [] : [.custom]
+        self.soundtrack = (Soundtrack.board + custom).contains(stored) ? stored : .default
+        let storedFinal = defaults.string(forKey: Key.finalSoundtrack).flatMap(Soundtrack.init(rawValue:))
+        self.finalSoundtrack = storedFinal.flatMap { (Soundtrack.final + custom).contains($0) ? $0 : nil } ?? .defaultFinal
         self.musicVolume = min(max(defaults.object(forKey: Key.musicVolume) as? Double ?? Self.defaultMusicVolume, 0), 1)
     }
 
@@ -120,14 +135,14 @@ final class SoundPlayer {
     func handle(phase: GamePhase) {
         let cue = SoundCue.entering(phase)
         stop(.timerWarning)
-        wantsMusic = cue.playsMusic
+        wantedMusic = cue.music
         syncMusic()
         if let effect = cue.effect { play(effect) }
     }
 
     func stopAll() {
         AppLogger.control.state("All sounds stopped")
-        wantsMusic = false
+        wantedMusic = nil
         stopPreview()
         musicPlayer?.stop()
         for player in players.values { player.stop() }
@@ -165,10 +180,7 @@ final class SoundPlayer {
         }
 
         stopPreview()
-        if soundtrack == .custom {
-            musicPlayer?.stop()
-            musicPlayer = nil
-        }
+        if musicTrack == .custom { releaseMusic() }
         try? fileManager.removeItem(at: musicDirectory)
         do {
             try fileManager.moveItem(at: staging, to: musicDirectory)
@@ -176,6 +188,7 @@ final class SoundPlayer {
             // The old track is gone too: fall back rather than point at nothing.
             customTrackURL = nil
             if soundtrack == .custom { soundtrack = .default }
+            if finalSoundtrack == .custom { finalSoundtrack = .defaultFinal }
             throw error
         }
         customTrackURL = musicDirectory.appendingPathComponent(source.lastPathComponent)
@@ -183,10 +196,12 @@ final class SoundPlayer {
         if soundtrack == .custom { syncMusic() } else { soundtrack = .custom }
     }
 
-    /// Deletes the host's own track; if it was chosen, the default plays instead.
+    /// Deletes the host's own track; where it was chosen (board or Final), that
+    /// list's default plays instead.
     func removeCustomTrack() {
         if previewing == .custom { stopPreview() }
         if soundtrack == .custom { soundtrack = .default }
+        if finalSoundtrack == .custom { finalSoundtrack = .defaultFinal }
         if let musicDirectory { try? FileManager.default.removeItem(at: musicDirectory) }
         customTrackURL = nil
         AppLogger.database.state("Custom soundtrack removed")
@@ -227,9 +242,9 @@ final class SoundPlayer {
     // MARK: - Private
 
     private func syncMusic() {
-        guard wantsMusic, musicEnabled else {
+        guard let wantedMusic, musicEnabled else {
             if musicPlayer?.isPlaying == true {
-                AppLogger.control.state("Music stopped: \(soundtrack.rawValue)")
+                AppLogger.control.state("Music stopped: \(musicTrack?.rawValue ?? "none")")
             }
             musicPlayer?.stop()
             return
@@ -238,14 +253,23 @@ final class SoundPlayer {
             musicPlayer?.pause()
             return
         }
-        if musicPlayer == nil {
-            musicPlayer = loadPlayer(url(for: soundtrack), name: soundtrack.rawValue)
+        let track = wantedMusic == .final ? finalSoundtrack : soundtrack
+        if musicTrack != track {
+            releaseMusic()
+            musicPlayer = loadPlayer(url(for: track), name: track.rawValue)
             musicPlayer?.numberOfLoops = -1
             musicPlayer?.volume = Float(musicVolume)
+            musicTrack = track
         }
         guard let player = musicPlayer, !player.isPlaying else { return }
         player.play()
-        AppLogger.control.state("Music played: \(soundtrack.rawValue) (looping)")
+        AppLogger.control.state("Music played: \(track.rawValue) (looping)")
+    }
+
+    private func releaseMusic() {
+        musicPlayer?.stop()
+        musicPlayer = nil
+        musicTrack = nil
     }
 
     private func stopEffects() {

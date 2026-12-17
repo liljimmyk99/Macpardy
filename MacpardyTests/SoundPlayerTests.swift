@@ -140,6 +140,34 @@ final class SoundPlayerTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: music.path))
     }
 
+    func testImportedTrackCanBeTheFinalMusic() throws {
+        let music = makeMusicDirectory()
+        let player = SoundPlayer(defaults: defaults, musicDirectory: music)
+        try player.importCustomTrack(from: makeAudioFile(named: "final mix.wav"))
+        player.soundtrack = .loungeKeys
+        player.finalSoundtrack = .custom
+
+        let relaunched = SoundPlayer(defaults: defaults, musicDirectory: music)
+        XCTAssertEqual(relaunched.finalSoundtrack, .custom)
+        XCTAssertEqual(relaunched.soundtrack, .loungeKeys)
+    }
+
+    func testRemovingTheTrackResetsTheFinalMusicToo() throws {
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        try player.importCustomTrack(from: makeAudioFile(named: "mix.wav"))
+        player.finalSoundtrack = .custom
+        player.removeCustomTrack()
+
+        XCTAssertEqual(player.finalSoundtrack, .defaultFinal)
+        XCTAssertEqual(player.soundtrack, .default)
+    }
+
+    func testChosenCustomFinalTrackWithNoFileFallsBack() {
+        defaults.set(Soundtrack.custom.rawValue, forKey: "sound.finalSoundtrack")
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        XCTAssertEqual(player.finalSoundtrack, .defaultFinal)
+    }
+
     func testChosenCustomTrackWithNoFileFallsBackToDefault() {
         defaults.set(Soundtrack.custom.rawValue, forKey: "sound.soundtrack")
         let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
@@ -162,11 +190,35 @@ final class SoundPlayerTests: XCTestCase {
         XCTAssertFalse(relaunched.musicEnabled)
     }
 
-    func testMusicPlaysOnTheBoardOnly() {
-        XCTAssertTrue(SoundCue.entering(.board).playsMusic)
-        for phase in GamePhase.allCases where phase != .board {
-            XCTAssertFalse(SoundCue.entering(phase).playsMusic, phase.rawValue)
+    func testBoardAndFinalQuestionHaveTheirOwnMusic() {
+        XCTAssertEqual(SoundCue.entering(.board).music, .board)
+        XCTAssertEqual(SoundCue.entering(.finalMacpardyQuestion).music, .final)
+        for phase in GamePhase.allCases where phase != .board && phase != .finalMacpardyQuestion {
+            XCTAssertNil(SoundCue.entering(phase).music, phase.rawValue)
         }
+    }
+
+    func testFinalSoundtrackDefaultsAndIsRemembered() {
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        XCTAssertEqual(player.finalSoundtrack, .suddenDeathFinale)
+        player.finalSoundtrack = .lastTally
+
+        let relaunched = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        XCTAssertEqual(relaunched.finalSoundtrack, .lastTally)
+        XCTAssertEqual(relaunched.soundtrack, .default, "the board choice is separate")
+    }
+
+    func testStoredTracksFromTheWrongListFallBack() {
+        defaults.set(Soundtrack.lastTally.rawValue, forKey: "sound.soundtrack")
+        defaults.set(Soundtrack.retroArcade.rawValue, forKey: "sound.finalSoundtrack")
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        XCTAssertEqual(player.soundtrack, .default)
+        XCTAssertEqual(player.finalSoundtrack, .defaultFinal)
+    }
+
+    func testBoardAndFinalListsCoverEveryBundledTrackOnce() {
+        XCTAssertEqual(Set(Soundtrack.board + Soundtrack.final), Set(Soundtrack.bundled))
+        XCTAssertTrue(Set(Soundtrack.board).isDisjoint(with: Soundtrack.final))
     }
 
     func testDailyDoubleAndFinalHaveTheirOwnSting() {
