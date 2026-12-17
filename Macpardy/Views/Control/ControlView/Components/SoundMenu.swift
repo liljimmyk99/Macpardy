@@ -16,8 +16,11 @@ struct SoundMenu: View {
             Toggle("control.toolbar.sound.effects", isOn: $sound.effectsEnabled)
             Toggle("control.toolbar.sound.music", isOn: $sound.musicEnabled)
             Picker("control.toolbar.sound.soundtrack", selection: $sound.soundtrack) {
-                ForEach(Soundtrack.allCases) { track in
+                ForEach(Soundtrack.bundled) { track in
                     Text(track.title).tag(track)
+                }
+                if let url = sound.customTrackURL {
+                    Text(verbatim: url.lastPathComponent).tag(Soundtrack.custom)
                 }
             }
         } label: {

@@ -32,11 +32,12 @@ final class SoundPlayerTests: XCTestCase {
         }
     }
 
-    func testEverySoundtrackShipsInTheAppBundle() {
-        for track in Soundtrack.allCases {
+    func testEverySoundtrackShipsInTheAppBundle() throws {
+        for track in Soundtrack.bundled {
+            let fileName = try XCTUnwrap(track.fileName, track.rawValue)
             XCTAssertNotNil(
-                Bundle.main.url(forResource: track.fileName, withExtension: track.fileExtension),
-                "missing \(track.fileName).\(track.fileExtension)"
+                Bundle.main.url(forResource: fileName, withExtension: track.fileExtension),
+                "missing \(fileName).\(track.fileExtension)"
             )
         }
     }
@@ -73,6 +74,76 @@ final class SoundPlayerTests: XCTestCase {
         XCTAssertEqual(player.previewing, .retroArcade)
         player.togglePreview(.retroArcade)
         XCTAssertNil(player.previewing)
+    }
+
+    // MARK: - Your own track
+
+    private func makeMusicDirectory() -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("SoundPlayerTests-\(UUID().uuidString)")
+        addTeardownBlock { try? FileManager.default.removeItem(at: url) }
+        return url
+    }
+
+    private func makeAudioFile(named name: String) throws -> URL {
+        let source = try XCTUnwrap(Bundle.main.url(forResource: "incorrect", withExtension: "wav"))
+        let folder = makeMusicDirectory()
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appendingPathComponent(name)
+        try FileManager.default.copyItem(at: source, to: url)
+        return url
+    }
+
+    func testImportingATrackCopiesItAndChoosesIt() throws {
+        let music = makeMusicDirectory()
+        let player = SoundPlayer(defaults: defaults, musicDirectory: music)
+        try player.importCustomTrack(from: makeAudioFile(named: "party mix.wav"))
+
+        XCTAssertEqual(player.soundtrack, .custom)
+        XCTAssertEqual(player.customTrackURL?.lastPathComponent, "party mix.wav")
+
+        let relaunched = SoundPlayer(defaults: defaults, musicDirectory: music)
+        XCTAssertEqual(relaunched.soundtrack, .custom)
+        XCTAssertEqual(relaunched.customTrackURL?.lastPathComponent, "party mix.wav")
+    }
+
+    func testImportingAgainReplacesTheTrack() throws {
+        let music = makeMusicDirectory()
+        let player = SoundPlayer(defaults: defaults, musicDirectory: music)
+        try player.importCustomTrack(from: makeAudioFile(named: "one.wav"))
+        try player.importCustomTrack(from: makeAudioFile(named: "two.wav"))
+
+        let kept = try FileManager.default.contentsOfDirectory(atPath: music.path)
+        XCTAssertEqual(kept, ["two.wav"])
+    }
+
+    func testAFileThatIsNotAudioIsRefused() throws {
+        let music = makeMusicDirectory()
+        let folder = makeMusicDirectory()
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let notAudio = folder.appendingPathComponent("notes.wav")
+        try Data("not audio".utf8).write(to: notAudio)
+
+        let player = SoundPlayer(defaults: defaults, musicDirectory: music)
+        XCTAssertThrowsError(try player.importCustomTrack(from: notAudio))
+        XCTAssertNil(player.customTrackURL)
+        XCTAssertEqual(player.soundtrack, .default)
+    }
+
+    func testRemovingTheChosenTrackFallsBackToDefault() throws {
+        let music = makeMusicDirectory()
+        let player = SoundPlayer(defaults: defaults, musicDirectory: music)
+        try player.importCustomTrack(from: makeAudioFile(named: "mix.wav"))
+        player.removeCustomTrack()
+
+        XCTAssertNil(player.customTrackURL)
+        XCTAssertEqual(player.soundtrack, .default)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: music.path))
+    }
+
+    func testChosenCustomTrackWithNoFileFallsBackToDefault() {
+        defaults.set(Soundtrack.custom.rawValue, forKey: "sound.soundtrack")
+        let player = SoundPlayer(defaults: defaults, musicDirectory: makeMusicDirectory())
+        XCTAssertEqual(player.soundtrack, .default)
     }
 
     func testSoundsAreOnByDefault() {

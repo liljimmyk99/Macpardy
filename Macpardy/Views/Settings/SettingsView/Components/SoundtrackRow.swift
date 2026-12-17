@@ -15,6 +15,14 @@ struct SoundtrackRow: View {
     private var isPreviewing: Bool { sound.previewing == track }
     private var isChosen: Bool { sound.soundtrack == track }
 
+    private var title: Text {
+        if track == .custom, let url = sound.customTrackURL {
+            Text(verbatim: url.lastPathComponent)
+        } else {
+            Text(track.title)
+        }
+    }
+
     var body: some View {
         HStack(spacing: 12) {
             LoggedButton(log: "Settings › Sound › Preview \(track.rawValue)") {
@@ -31,7 +39,7 @@ struct SoundtrackRow: View {
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(track.title)
+                        title
                         Text(track.caption)
                             .font(.caption)
                             .foregroundStyle(.secondary)
