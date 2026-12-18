@@ -6,12 +6,13 @@ extension BoardView {
     }
 
     var reveal: BoardReveal {
-        introReveal ?? (shouldPlayIntro ? .hidden : .complete)
+        (introBoardID == board.id ? introReveal : nil) ?? (shouldPlayIntro ? .hidden : .complete)
     }
 
     /// Categories appear one at a time, then every clue tile turns over.
     func playIntro() async {
-        guard introReveal == nil, shouldPlayIntro else { return }
+        guard introBoardID != board.id, shouldPlayIntro else { return }
+        introBoardID = board.id
         introReveal = .hidden
         do {
             for index in board.categories.indices {
