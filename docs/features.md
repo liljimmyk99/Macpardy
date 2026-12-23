@@ -267,6 +267,8 @@ are remembered (`UserDefaults`, keys in `AppSettings`).
   period runs out, an error is shown and the buzzers can be restarted. **Use phone buzzers** (default on; off plays without phones, see §4), applied
   right away; server port (1024–65535, default 8472), applied the next time the server starts.
 
+<img src="images/settings.png" alt="The Buzzers tab of the Settings window" width="420">
+
 ## 6c. Display animations
 
 The Display window (not Control) animates, unless turned off in Settings or macOS Reduce Motion

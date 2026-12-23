@@ -39,4 +39,5 @@ Include your macOS version, what you did, and exported logs (Logs window > **Exp
 For buzzer problems also give the phone's OS and browser. See
 [docs/troubleshooting.md](docs/troubleshooting.md).
 
-By contributing you agree your work is released under the [MIT License](LICENSE).
+By contributing you agree your work is released under the
+[PolyForm Noncommercial License 1.0.0](LICENSE).

@@ -52,8 +52,7 @@ so `MacpardyAsset` picks it up, then expose it on `MacpardyTheme`.
    buttons read from there so two actions can't collide.
 2. Wire the menu item in `App/Commands/` (`GameCommands`, `FileCommands`, ...), passing
    `source: .menu` to the logged button.
-3. Update the shortcut tables in [features.md §7](features.md#7-keyboard-shortcuts) **and** the
-   table in [README.md](../README.md#keyboard-shortcuts).
+3. Update the shortcut table in [features.md §7](features.md#7-keyboard-shortcuts).
 
 ## Add or replace a sound
 

@@ -1,7 +1,7 @@
 # Screenshots
 
-Images the top-level [README](../../README.md) expects here. Until a file exists the README
-shows a broken image, so drop these in (PNG, retina captures are fine; keep each under ~1 MB).
+Images used by the top-level [README](../../README.md) (and `settings.png` by
+[features.md](../features.md)). To refresh one, replace the file under the same name (PNG, retina captures are fine; keep each under ~1 MB).
 
 | File | What to capture | Suggested size |
 |---|---|---|
