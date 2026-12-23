@@ -41,6 +41,6 @@ Both workflows run on GitHub's `macos-26` runner with Xcode 26.3 or a later 26.x
 
 ## Sharing limits
 
-An ad-hoc signature does not identify a developer and cannot be notarized. macOS may warn recipients that the app is from an unidentified developer or cannot be checked for malicious software. A DMG does not remove this warning. For a recipient who trusts the copy, Finder may allow opening it by Control-clicking the app, choosing **Open**, then confirming **Open** again. System policies may still block it.
+An ad-hoc signature does not identify a developer and cannot be notarized. macOS may warn recipients that the app is from an unidentified developer or cannot be checked for malicious software. A DMG does not remove this warning. A recipient who trusts the copy can try to open it once, then go to **System Settings > Privacy & Security** and click **Open Anyway**. System policies may still block it.
 
 For a smoother install for other people, the app must be signed with a Developer ID certificate and notarized by Apple. The export produced here is intended for trusted sharing, not Mac App Store distribution.

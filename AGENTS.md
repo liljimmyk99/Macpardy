@@ -21,7 +21,8 @@ web page the app serves on the local network.
 
 | Doc | Read it when you're… |
 |---|---|
-| [`README.md`](README.md) | Getting the overview, screenshots and links (screenshots live in `docs/images/`) |
+| [`README.md`](README.md) | Getting the overview: a showcase for people discovering the app (screenshots live in `docs/images/`) |
+| [`docs/README.md`](docs/README.md) | Finding a doc: the documentation index, plus a one-diagram overview |
 | [`docs/getting-started.md`](docs/getting-started.md) | Setting up, building, running, testing, and playing a first game |
 | [`docs/how-to.md`](docs/how-to.md) | Following a recipe: add a setting, view, string, sound, shortcut; change a format; release |
 | [`docs/troubleshooting.md`](docs/troubleshooting.md) | Debugging phones that can't connect, logs, or build problems |
@@ -97,8 +98,8 @@ fonts come from `MacpardyTheme`, not literals. Colors are defined as color sets 
 add a new color there, then expose it on `MacpardyTheme`. Fonts are SF Pro (the system font),
 so they're sizes/weights on `MacpardyTheme`, not bundled files.
 
-When you add or change a `.keyboardShortcut`, update the shortcut tables in
-`docs/features.md` (§7) and `README.md`.
+When you add or change a `.keyboardShortcut`, update the shortcut table in
+`docs/features.md` (§7).
 
 ### Strings and localization
 - **All user-facing text goes in `Macpardy/Localizable.xcstrings`.** Use dotted keys scoped

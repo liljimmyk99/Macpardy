@@ -1,175 +1,124 @@
 <div align="center">
 
-<img src="Macpardy-icon.svg" alt="Macpardy icon" width="128" height="128">
+<img src="Macpardy-icon.svg" alt="" width="128" height="128">
 
 # Macpardy
 
-**Host a Jeopardy-style trivia night from your Mac. Teams buzz in from their phones.**
+### Turn your living room into a game show.
 
+Host a Jeopardy-style trivia night from your Mac.<br>
+Put the board on the TV, and let teams buzz in from their phones.
+
+[![Latest release](https://img.shields.io/github/v/release/liljimmyk99/Macpardy?sort=semver&color=dfbd35)](https://github.com/liljimmyk99/Macpardy/releases/latest)
 [![CI](https://github.com/liljimmyk99/Macpardy/actions/workflows/ci.yml/badge.svg)](https://github.com/liljimmyk99/Macpardy/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/liljimmyk99/Macpardy?sort=semver)](https://github.com/liljimmyk99/Macpardy/releases/latest)
-![Platform](https://img.shields.io/badge/platform-macOS%2026.3%2B-blue)
-![Swift](https://img.shields.io/badge/Swift-SwiftUI-orange)
-![Built with Tuist](https://img.shields.io/badge/built%20with-Tuist-6f42c1)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+![macOS 26.3+](https://img.shields.io/badge/macOS-26.3%2B-0d2c78)
+[![PolyForm Noncommercial license](https://img.shields.io/badge/license-PolyForm%20Noncommercial-0d2c78)](LICENSE)
 
-<!-- TODO screenshot: docs/images/hero-display.png (Display window showing the board) -->
-<img src="docs/images/hero-display.png" alt="The Macpardy Display window showing a game board" width="860">
+**[Download for Mac](https://github.com/liljimmyk99/Macpardy/releases/latest)** · [Feature tour](docs/features.md) · [Documentation](docs/README.md)
+
+<img src="docs/images/hero-display.png" alt="The Display window mid-game: a Double Macpardy board with six categories, clues up to $2,000, and four team scores along the bottom" width="860">
 
 </div>
 
-Macpardy is a native macOS app for running a Jeopardy-style game ("Macpardy!") for a room of
-people. You run the game from a **Control** window on your laptop, the room watches the
-**Display** window on a TV or projector, and teams buzz in from their phones through a web page
-the app serves on your network. No accounts, no backend, no internet needed.
+Macpardy is a free Mac app that runs the whole show: the board, the clues, the
+timer, the scores, the Daily Doubles and the final wager. Three complete games are built in, so
+you can play tonight. There are no accounts, and players have nothing to install.
 
-## Contents
+## One game, three screens
 
-- [Features](#features)
-- [How it works](#how-it-works)
-- [Install](#install)
-- [Quick start for developers](#quick-start-for-developers)
-- [Keyboard shortcuts](#keyboard-shortcuts)
-- [Documentation](#documentation)
-- [Contributing](#contributing)
-- [License](#license)
+| 💻 Your Mac | 📺 The TV | 📱 Their phones |
+|---|---|---|
+| The **Control** window is yours alone: pick clues, see the correct response, run the timer and keep score. | The **Display** window is for the room: the board, clues, answers and scores, with animations. | A web page the app serves over your Wi-Fi. Teams scan a QR code and get a buzzer. |
 
-## Features
+## Phones become buzzers
 
-### Build or import a game
+<img src="docs/images/phone-buzzer.png" alt="The buzzer page on a phone, with a large green Buzz button for the team Quiz Khalifa" width="190" align="right">
 
-Make a 6 × 5 board for two rounds plus Final Macpardy in the built-in editor, with Daily
-Doubles and optional pictures on clues. Or fill in a CSV template in any spreadsheet app and
-import it. Open, edit and re-save games as `.macpardy` packages, `.json` or `.csv`.
+Put the join screen on the TV. Each team scans the code, picks its name and is ready to buzz.
 
-<!-- TODO screenshot: docs/images/editor.png (board editor window) -->
-<img src="docs/images/editor.png" alt="The board editor" width="720">
+- **First buzz wins.** Near-simultaneous buzzes go to the team that's behind.
+- **The clock is on.** The winning team gets 5 seconds to answer, counted down on every screen.
+- **Wrong answer?** That team is locked out and everyone else can jump in.
+- **Late arrivals welcome.** Bring the join screen back at any point in the game.
+- **No phones? No problem.** Turn buzzers off and have teams answer out loud.
 
-### Run the show
+Friends on another network can join too, through an optional
+[self-hosted server](docs/self-hosting.md).
 
-Separate host and audience windows, a timer, scores, Daily Double and Final wagers. The Display
-has animations for the board intro, clue flips, Daily Doubles and score changes (switchable in
-Settings). Auto-save lets you resume after a quit or crash.
+<br clear="right">
 
-<!-- TODO screenshot: docs/images/control.png (Control window mid-game) -->
-<img src="docs/images/control.png" alt="The Control window during a clue" width="720">
+<div align="center">
+<img src="docs/images/join-qr.png" alt="The join screen on the Display, with a QR code, a link, the Game PIN and all four teams connected" width="760">
+</div>
 
-### Phone buzzers
+## You run the show
 
-Players scan a QR code, pick a team and buzz. Ties are broken fairly, there is a 5 s response
-timer and a wrong-answer lockout. Final wagers and answers are typed on the phone and each
-team's answer appears on the Display. Prefer no phones or Wi-Fi? Turn buzzers off in Settings.
+The clue, the correct response and the timer are all in one place, and only you can see the answer
+until you reveal it. Award or deduct points with one click, and undo a scoring slip with ⌘Z.
+Nearly everything has a [keyboard shortcut](docs/features.md#7-keyboard-shortcuts).
 
-<!-- TODO screenshot: docs/images/phone-buzzer.png (buzzer page on a phone) and docs/images/join-qr.png (join screen on the Display) -->
-<p>
-  <img src="docs/images/phone-buzzer.png" alt="The buzzer page on a phone" height="420">
-  <img src="docs/images/join-qr.png" alt="The join screen with a QR code on the Display" height="420">
-</p>
+<div align="center">
+<img src="docs/images/control.png" alt="The Control window during a clue, showing which team buzzed first, the correct response for the host only, a countdown ring, and score buttons for each team" width="760">
+</div>
 
-### Final Macpardy, settings and logs
+If the Mac restarts mid-game, pick up where you left off: every move is saved automatically.
 
-Wager, answer and reveal in the final round. Settings cover sounds, timers, starting teams,
-animations and buzzers. A Logs window shows why a phone dropped and exports logs for bug
-reports.
+## Write your own games
 
-<!-- TODO screenshot: docs/images/final-macpardy.png, docs/images/settings.png -->
-<p>
-  <img src="docs/images/final-macpardy.png" alt="Final Macpardy on the Display" width="420">
-  <img src="docs/images/settings.png" alt="The Settings window" width="420">
-</p>
+Fill in the board in the built-in editor, add pictures to clues and choose where the Daily Doubles
+hide. Prefer a spreadsheet? Fill in the [CSV template](docs/csv-import.md) and import it.
+Save a game as a single `.macpardy` file to share with another host.
 
-Full walkthrough: [docs/features.md](docs/features.md).
+<div align="center">
+<img src="docs/images/editor.png" alt="The board editor, with a Daily Double clue open to edit its question, answer and picture" width="760">
+</div>
 
-## How it works
+## Finish with a Final
 
-```
- Host's Mac                                             Players' phones
-┌──────────────────────────────────────┐
-│ Control window  ──►  GameState       │
-│ Display window  ◄──  (one process)   │    Wi-Fi     ┌──────────────┐
-│ Board editor                          │ ◄──────────► │ buzzer.html  │
-│ Built-in buzzer server (port 8472) ───┼  WebSocket   │ (any browser)│
-└──────────────────────────────────────┘              └──────────────┘
-          optional: self-hosted buzzer server in Docker, for phones on other networks
-```
+Teams send their wagers and type their answers on their phones. You reveal them on the TV one at a
+time, for as much drama as you like.
 
-Everything runs on the host's Mac in one process. The **built-in buzzer server** is the default
-and serves phones on the same Wi-Fi. For players on other networks you can run the
-[self-hosted buzzer server](docs/self-hosting.md). More detail:
-[docs/architecture.md](docs/architecture.md).
+<div align="center">
+<img src="docs/images/final-macpardy.png" alt="Final Macpardy on the Display, showing the correct response above one team's matching answer and its $4,200 wager" width="760">
+</div>
 
-## Install
+## And the finishing touches
 
-Download `Macpardy.dmg` from the [latest release](https://github.com/liljimmyk99/Macpardy/releases/latest)
-and drag the app to Applications. Builds are ad-hoc signed, not notarized, so macOS may warn
-about an unidentified developer: Control-click the app, choose **Open**, then **Open** again
-(see [EXPORTING.md](EXPORTING.md#sharing-limits)). Requires macOS 26.3 or later.
+- **Up to six teams**, each with its own name and color
+- **Music and sound effects**, with a choice of soundtracks or your own audio file
+- **Adjustable timers** for clues, answers and the Final
+- **Animations** for the board, clues, Daily Doubles and scores, which respect Reduce Motion
+- **Private by default**: the game runs on your Mac, and the built-in buzzers stay on your network
 
-## Quick start for developers
+## Get started
 
-Requires macOS with Xcode 26 and [Tuist](https://tuist.io) (CI pins 4.50.2).
+1. **Download** `Macpardy.dmg` from the
+   [latest release](https://github.com/liljimmyk99/Macpardy/releases/latest) and drag the app to
+   Applications. You need macOS 26.3 or later.
+2. **Open it.** Macpardy isn't notarized by Apple, so macOS blocks it the first time. Go to
+   **System Settings > Privacy & Security** and click **Open Anyway**
+   ([why?](EXPORTING.md#sharing-limits)).
+3. **Play.** Pick a built-in game, press **Show Display** (⌘D) and drag that window to the TV.
+
+A short tour greets you on first launch. If a phone won't connect, see
+[troubleshooting](docs/troubleshooting.md).
+
+## Build it yourself
+
+Macpardy is written in Swift and SwiftUI. With Xcode 26 and [Tuist](https://tuist.io) installed:
 
 ```sh
-tuist generate   # generates and opens Macpardy.xcodeproj
+tuist generate   # creates and opens Macpardy.xcodeproj
 ```
 
-Run the **Macpardy** scheme. Run the tests from the command line:
-
-```sh
-xcodebuild test -project Macpardy.xcodeproj -scheme Macpardy -destination 'platform=macOS'
-```
-
-More in [docs/getting-started.md](docs/getting-started.md). To make a shareable build, see
-[EXPORTING.md](EXPORTING.md).
-
-## Keyboard shortcuts
-
-| Shortcut | Action |
-|---|---|
-| ⌘O / ⌘N | File menu: **Import Board…** (play or edit), **New Board**; **Open Recent** lists the last 10 boards |
-| ⌘S | Editor: **Save Game** |
-| ⌘T | Start / pause the timer |
-| ⌘R | **Reveal Answer** |
-| ⌘, | **Settings** (sound, timers, starting teams, buzzers on/off and port) |
-| ⌘/ | **Keyboard Shortcuts** window (also the keyboard button in the Control toolbar) |
-| ⌥⌘L | **Logs** window: why phones dropped, with **Export Logs…** |
-| ⌘D | **Show Display** |
-| ⌘B | **Return to Board** (on a clue) |
-| ⌘⇧B | **Buzzers** popover (when buzzers are on) |
-| ⌘J | Show / hide the buzzer **join screen** on the Display (mid-game, when buzzers are on) |
-| ⌘F | **Final Macpardy** (from the board) |
-| ⌘→ | **Next Round** (from the board) |
-| ← ↑ → ↓, Return | Board: highlight a clue (on both screens), then open it |
-| ⌘← | Reset the timer |
-| ⌘− / ⌘+ | Timer −5 s / +5 s |
-
-Everything except the start screen, editor and board-arrow ones is in the **Game** menu, which
-greys out items that don't apply. Where each one applies:
-[docs/features.md §7](docs/features.md#7-keyboard-shortcuts).
-
-## Documentation
-
-| | |
-|---|---|
-| [docs/getting-started.md](docs/getting-started.md) | Build, run, test, and play a first game |
-| [docs/how-to.md](docs/how-to.md) | Recipes: add a setting, a view, a string, a sound, a shortcut; change a file format; release |
-| [docs/troubleshooting.md](docs/troubleshooting.md) | Phones can't connect, logs, common build problems |
-| [docs/features.md](docs/features.md) | What the app does and how a game flows |
-| [docs/architecture.md](docs/architecture.md) | State, windows, phases, persistence, buzzer subsystem |
-| [docs/file-structure.md](docs/file-structure.md) | Where everything lives |
-| [docs/board-format.md](docs/board-format.md) | Board file formats |
-| [docs/csv-import.md](docs/csv-import.md) | Creating a game from CSV |
-| [docs/sounds.md](docs/sounds.md) | Sound effects and music |
-| [docs/buzzer-protocol.md](docs/buzzer-protocol.md) | Phone ⇄ app WebSocket protocol, and the host protocol |
-| [docs/self-hosting.md](docs/self-hosting.md) | Running the buzzer server in Docker so phones on other networks can join |
-| [EXPORTING.md](EXPORTING.md) | Building a `.app` / `.dmg` and cutting a release |
-| [AGENTS.md](AGENTS.md) | Conventions for contributors and coding agents (read this first) |
-
-## Contributing
-
-Issues and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and
-[AGENTS.md](AGENTS.md) first.
+Then run the **Macpardy** scheme. [Getting started](docs/getting-started.md) covers tests and
+builds, and the [documentation index](docs/README.md) covers the rest. Issues and pull requests
+are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-[MIT](LICENSE) © 2026 Jimmy Kane
+[PolyForm Noncommercial 1.0.0](LICENSE) © 2026 Jimmy Kane
+
+You can use, change and share Macpardy for any noncommercial purpose, such as game nights at home,
+in schools and at charities. Commercial use needs separate permission. Releases up to 0.8.0 were
+published under the MIT license and stay under it.

@@ -8,7 +8,7 @@ how the pieces fit together.
 ```
 .
 ├── AGENTS.md                 Guide for agents/contributors: build, conventions, workflow
-├── README.md                 Short overview and quick start
+├── README.md                 Showcase: what the app does, screenshots, install
 ├── EXPORTING.md              Building a shareable .app / .dmg
 ├── Project.swift             Tuist manifest: targets, settings, Info.plist, packages
 ├── Config/
